@@ -1,0 +1,13 @@
+---
+- name: Test Custom Action Plugin
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Test Hello Action Plugin
+      hello_action:
+        msg: "This is a message from hello action plugin!"
+      register: hello_info
+
+    - name: Display the message from the hello action plugin
+      ansible.builtin.debug:
+        msg: "{{ hello_info.msg }}"

@@ -1,0 +1,9 @@
+.env
+.vscode/
+.vagrant/
+.ansible/
+
+# Byte-compiled / Optimized / DLL Files
+__pycache__/
+*.py[cod]
+*$py.class

@@ -11,3 +11,16 @@
     - name: Display the message from the hello action plugin
       ansible.builtin.debug:
         msg: "{{ hello_info.msg }}"
+
+# Check the local time and compare it to the return data from Ansible's setup module
+- name: Test Time Comparison Plugin
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Get system time using setup module
+      time_diff_action:
+      register: system_info
+
+    - name: Display time comparison result
+      ansible.builtin.debug:
+        msg: "{{ system_info.ansible_facts }}"

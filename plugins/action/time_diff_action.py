@@ -15,9 +15,11 @@ class ActionModule(ActionBase):
         super(ActionModule, self).run(tmp, task_vars)
         
         module_args   = self._task.args.copy()
-        module_return = self._execute_module(module_name='setup',
-                                             module_args=module_args,
-                                             task_vars=task_vars, tmp=tmp)
+        module_return = self._execute_module(
+            module_name='setup',
+            module_args=module_args,
+            task_vars=task_vars, tmp=tmp
+        )
         data = dict()
         remote_date = None
         
